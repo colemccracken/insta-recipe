@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Recipe This!
+
+A Next.js application that generates cooking recipes from food images using Groq's vision models. The application uses a secure server-side API to protect your Groq API key.
+
+## Features
+
+- Drag and drop image upload
+- AI-powered recipe generation using server-side API
+- Secure handling of API credentials
+- Responsive design for desktop and mobile
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ installed
+- A Groq API key (get one from [Groq Console](https://console.groq.com/api-keys))
+
+### Installation
+
+1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd recipe-this
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up environment variables
+   
+Create or edit the `.env.local` file in the root directory:
+```
+GROQ_API_KEY=your_groq_api_key_here
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Start the development server
+```bash
+npm run dev
+```
 
-## Learn More
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-To learn more about Next.js, take a look at the following resources:
+## How to Use
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Drag and drop a food image or click to select a file
+2. Click "Generate Recipe" to process the image
+3. View the generated recipe with ingredients, instructions and cooking time
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How It Works
 
-## Deploy on Vercel
+1. User uploads an image via the browser
+2. The image is converted to base64 format
+3. The app makes a request to a secure server-side API route
+4. The server uses the Groq API key to communicate with Groq's vision model
+5. The generated recipe is returned to the client
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Technologies Used
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js (with App Router)
+- React
+- Groq API (with vision model support)
+- Next.js API Routes for server-side processing
+- TailwindCSS
+- React Dropzone
+
+## License
+
+MIT
+
+---
+
+This project was bootstrapped with [Create Next App](https://nextjs.org/docs/api-reference/create-next-app).
